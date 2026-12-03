@@ -80,6 +80,8 @@ html[data-genesis-theme] {
   --page-footer-name-color: var(--gw-accent);
   --upload-title-text-color: var(--gw-ink);
   --upload-text-color: var(--gw-muted);
+  --el-upload-dragger-border: 1px dashed var(--gw-line);
+  --upload-card-effect-color: var(--gw-accent);
   --upload-action-btn-color: var(--gw-ink);
   --upload-action-btn-bg: var(--gw-surface);
   --tabs-switcher-accent-color: var(--gw-accent);
@@ -87,6 +89,18 @@ html[data-genesis-theme] {
   background: var(--gw-base);
 }
 html[data-genesis-theme] #themeToggle { display: none; }
+html[data-genesis-theme] .el-upload:not(.is-disabled) .el-upload-dragger {
+  opacity: 1;
+}
+html[data-genesis-theme] .el-upload .el-icon--upload,
+html[data-genesis-theme] .el-upload .el-upload__text em {
+  color: var(--gw-accent);
+}
+html[data-genesis-theme] .login .el-input__inner::placeholder,
+html[data-genesis-theme] .admin-header-search input::placeholder {
+  color: var(--gw-muted);
+  opacity: 1;
+}
 html[data-genesis-theme] :is(.el-input__wrapper, .el-select__wrapper, .el-textarea__inner) {
   color: var(--gw-ink);
   background: var(--gw-base);
