@@ -1,0 +1,106 @@
+html[data-genesis-theme="light"] {
+  color-scheme: light;
+  --gw-base: #eeeeee;
+  --gw-surface: #f0f0f0;
+  --gw-ink: #202124;
+  --gw-muted: #555962;
+  --gw-line: #b5b8bf;
+  --gw-accent: #354fa8;
+  --gw-accent-rgb: 53,79,168;
+  --gw-on-accent: #fff;
+  --gw-hi: #fff;
+  --gw-lo: #c9cbd0;
+}
+html[data-genesis-theme="dark"] {
+  color-scheme: dark;
+  --gw-base: #242424;
+  --gw-surface: #282828;
+  --gw-ink: #f0f0ee;
+  --gw-muted: #bdbdb9;
+  --gw-line: #5c5c59;
+  --gw-accent: #ffc400;
+  --gw-accent-rgb: 255,196,0;
+  --gw-on-accent: #221c04;
+  --gw-hi: #383838;
+  --gw-lo: #171717;
+}
+html[data-genesis-theme] {
+  --gw-raised: -3px -3px 8px var(--gw-hi), 4px 4px 10px var(--gw-lo);
+  --gw-inset: inset 2px 2px 5px var(--gw-lo), inset -2px -2px 5px var(--gw-hi);
+  --bg-color: var(--gw-base);
+  --primary-color: var(--gw-accent);
+  --primary-color-accent: var(--gw-accent);
+  --el-color-primary: var(--gw-accent);
+  --el-color-primary-rgb: var(--gw-accent-rgb);
+  --el-color-primary-light-3: color-mix(in srgb, var(--gw-accent) 80%, var(--gw-base));
+  --el-color-primary-light-5: color-mix(in srgb, var(--gw-accent) 55%, var(--gw-base));
+  --el-color-primary-light-7: color-mix(in srgb, var(--gw-accent) 30%, var(--gw-base));
+  --el-color-primary-light-8: color-mix(in srgb, var(--gw-accent) 20%, var(--gw-base));
+  --el-color-primary-light-9: color-mix(in srgb, var(--gw-accent) 12%, var(--gw-base));
+  --el-color-primary-dark-2: var(--gw-accent);
+  --el-bg-color: var(--gw-surface);
+  --el-bg-color-page: var(--gw-base);
+  --el-bg-color-overlay: var(--gw-surface);
+  --glass-bg: var(--gw-surface);
+  --glass-border: var(--gw-line);
+  --glass-border-hover: var(--gw-accent);
+  --glass-header-bg: var(--gw-base);
+  --glass-header-border: var(--gw-line);
+  --glass-shadow: var(--gw-raised);
+  --glass-backdrop-blur: none;
+  --text-color: var(--gw-ink);
+  --text-color-secondary: var(--gw-muted);
+  --el-text-color-primary: var(--gw-ink);
+  --el-text-color-regular: var(--gw-ink);
+  --el-text-color-secondary: var(--gw-muted);
+  --el-text-color-placeholder: var(--gw-muted);
+  --popper-bg-color: var(--gw-surface);
+  --dialog-bg-color: var(--gw-surface);
+  --dialog-surface-bg-color: var(--gw-surface);
+  --dialog-section-bg-color: var(--gw-base);
+  --dialog-control-bg-color: var(--gw-base);
+  --dialog-box-shadow: var(--gw-raised);
+  --admin-container-bg-color: var(--gw-base);
+  --admin-container-color: var(--gw-ink);
+  --admin-dashboard-imgcard-bg-color: var(--gw-surface);
+  --admin-dashboard-imgcard-shadow: var(--gw-raised);
+  --admin-dashboard-btn-color: var(--gw-ink);
+  --admin-dashboard-btn-bg-color: var(--gw-surface);
+  --admin-dashboard-btn-shadow: var(--gw-raised);
+  --toolbar-button-bg-color: var(--gw-surface);
+  --toolbar-button-color: var(--gw-ink);
+  --toolbar-button-shadow: var(--gw-raised);
+  --login-title-color: var(--gw-ink);
+  --login-container-box-shadow: var(--gw-raised);
+  --login-container-hover-box-shadow: var(--gw-raised);
+  --login-input-underline-color: var(--gw-line);
+  --login-input-label-focus-color: var(--gw-accent);
+  --password-input-bg-color: var(--gw-base);
+  --page-footer-text-color: var(--gw-muted);
+  --page-footer-name-color: var(--gw-accent);
+  --upload-title-text-color: var(--gw-ink);
+  --upload-text-color: var(--gw-muted);
+  --upload-action-btn-color: var(--gw-ink);
+  --upload-action-btn-bg: var(--gw-surface);
+  --tabs-switcher-accent-color: var(--gw-accent);
+  --image-preview-filter: none;
+  background: var(--gw-base);
+}
+html[data-genesis-theme] #themeToggle { display: none; }
+html[data-genesis-theme] :is(.el-input__wrapper, .el-select__wrapper, .el-textarea__inner) {
+  color: var(--gw-ink);
+  background: var(--gw-base);
+  box-shadow: var(--gw-inset);
+}
+html[data-genesis-theme] :is(.el-input__wrapper, .el-select__wrapper):focus-within,
+html[data-genesis-theme] :focus-visible {
+  outline: 2px solid var(--gw-accent);
+  outline-offset: 2px;
+}
+html[data-genesis-theme] .el-button--primary:not(.is-plain,.is-link,.is-text,.is-disabled) {
+  --el-button-text-color: var(--gw-on-accent);
+  --el-button-hover-text-color: var(--gw-on-accent);
+  --el-button-active-text-color: var(--gw-on-accent);
+  background-color: var(--gw-accent);
+  color: var(--gw-on-accent);
+}
