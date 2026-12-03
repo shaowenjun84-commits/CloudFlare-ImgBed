@@ -88,41 +88,13 @@ export async function fetchUploadConfig(env, context = null) {
     }
 }
 
-export async function fetchSecurityConfig(env, options = {}) {
-    try {
-        const db = getDatabase(env);
-        const settings = await getSecurityConfig(db, env);
-        return settings;
-    } catch (error) {
-        console.error('Failed to fetch security config:', error);
-        if (options.throwOnError) {
-            throw error;
-        }
-        // 返回默认配置
-        return {
-            auth: {
-                user: { authCode: "" },
-                admin: { adminUsername: "", adminPassword: "" }
-            },
-            upload: {
-                moderate: { enabled: false, channel: "default", moderateContentApiKey: "", nsfwApiPath: "" },
-                ipQuery: {
-                    enabled: false,
-                    channel: "customApi",
-                    customApi: { url: "", params: [{ key: "ip", value: "{ip}" }], responseFields: [] }
-                }
-            },
-            access: {
-                allowedDomains: "",
-                whiteListMode: false,
-                imageTransformEnabled: false,
-                imageTransformAllowedSizes: "",
-                sessionSecure: false,
-                userSessionMaxAge: 14,
-                adminSessionMaxAge: 14
-            }
-        };
+export async function fetchSecurityConfig(env) {
+    const settings = await getSecurityConfig(getDatabase(env), env);
+    const { admin, user } = settings.auth;
+    if (!admin.adminUsername?.trim() || !admin.adminPassword?.trim() || !user.authCode?.trim()) {
+        throw new Error('Image bed security configuration is unavailable');
     }
+    return settings;
 }
 
 export async function fetchPageConfig(env) {

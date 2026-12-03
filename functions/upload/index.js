@@ -26,7 +26,12 @@ export async function onRequest(context) {  // Contents of context object
     context.url = url;
 
     // 读取各项配置，存入 context
-    const securityConfig = await fetchSecurityConfig(env);
+    let securityConfig;
+    try {
+        securityConfig = await fetchSecurityConfig(env);
+    } catch {
+        return new Response('Image bed configuration unavailable', { status: 503 });
+    }
     const uploadConfig = await fetchUploadConfig(env, context);
 
     context.securityConfig = securityConfig;
@@ -93,7 +98,7 @@ async function processFileUpload(context, formdata = null) {
     context.formdata = formdata;
 
     // 获得上传渠道类型
-    const urlParamUploadChannel = url.searchParams.get('uploadChannel');
+    const urlParamUploadChannel = url.searchParams.get('uploadChannel') || (context.env.img_r2 ? 'cfr2' : 'telegram');
     // 获得指定的渠道名称（可选）
     const urlParamChannelName = url.searchParams.get('channelName');
 
