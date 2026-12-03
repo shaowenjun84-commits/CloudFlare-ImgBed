@@ -89,6 +89,12 @@ html[data-genesis-theme] {
   background: var(--gw-base);
 }
 html[data-genesis-theme] #themeToggle { display: none; }
+
+/* The upload page uses the workbench's own navigation and footer. */
+#app:has(.upload-form) .logo-link,
+#app:has(.upload-form) .page-footer {
+  display: none;
+}
 html[data-genesis-theme] .el-upload:not(.is-disabled) .el-upload-dragger {
   opacity: 1;
 }
