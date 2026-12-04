@@ -27,6 +27,7 @@ html[data-genesis-theme="dark"] {
 html[data-genesis-theme] {
   --gw-raised: -3px -3px 8px var(--gw-hi), 4px 4px 10px var(--gw-lo);
   --gw-inset: inset 2px 2px 5px var(--gw-lo), inset -2px -2px 5px var(--gw-hi);
+  --gw-focus: color-mix(in srgb, var(--gw-ink) 57%, var(--gw-base));
   --bg-color: var(--gw-base);
   --primary-color: var(--gw-accent);
   --primary-color-accent: var(--gw-accent);
@@ -112,10 +113,23 @@ html[data-genesis-theme] :is(.el-input__wrapper, .el-select__wrapper, .el-textar
   background: var(--gw-base);
   box-shadow: var(--gw-inset);
 }
-html[data-genesis-theme] :is(.el-input__wrapper, .el-select__wrapper):focus-within,
 html[data-genesis-theme] :focus-visible {
-  outline: 2px solid var(--gw-accent);
+  outline: 1px solid var(--gw-focus);
   outline-offset: 2px;
+}
+html[data-genesis-theme] :is(.el-input__wrapper,.el-select__wrapper):focus-within,
+html[data-genesis-theme] .el-textarea__inner:focus {
+  outline: 0;
+  box-shadow: inset 0 0 0 1px var(--gw-focus), var(--gw-inset);
+}
+html[data-genesis-theme] :is(.el-input__wrapper,.el-select__wrapper) input:focus {
+  outline: 0;
+  box-shadow: none;
+}
+@media (forced-colors: active) {
+  html[data-genesis-theme] :is(.el-input__wrapper,.el-select__wrapper,.el-textarea__inner):focus-within {
+    outline: 1px solid Highlight;
+  }
 }
 html[data-genesis-theme] .el-button--primary:not(.is-plain,.is-link,.is-text,.is-disabled) {
   --el-button-text-color: var(--gw-on-accent);
