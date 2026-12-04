@@ -13,7 +13,7 @@ html[data-genesis-theme="light"] {
 }
 html[data-genesis-theme="dark"] {
   color-scheme: dark;
-  --gw-base: #242424;
+  --gw-base: #1d1d1d;
   --gw-surface: #282828;
   --gw-ink: #f0f0ee;
   --gw-muted: #bdbdb9;
@@ -88,7 +88,7 @@ html[data-genesis-theme] {
   --image-preview-filter: none;
   background: var(--gw-base);
 }
-html[data-genesis-theme] #themeToggle { display: none; }
+html[data-genesis-embedded] #themeToggle { display: none; }
 
 /* The upload page uses the workbench's own navigation and footer. */
 #app:has(.upload-form) .logo-link,
@@ -124,3 +124,18 @@ html[data-genesis-theme] .el-button--primary:not(.is-plain,.is-link,.is-text,.is
   background-color: var(--gw-accent);
   color: var(--gw-on-accent);
 }
+
+/* The page shells share the workbench canvas; card surfaces retain their elevation. */
+html[data-genesis-theme] :is(body, #app, #app > .container, #app .login, #app .upload-home) {
+  background: var(--gw-base) !important;
+}
+html[data-genesis-theme] :is(.background-image1, .background-image2, .logo-link, .page-footer, .login .footer, .upload-home .header, .overview-card.system-version) {
+  display: none !important;
+}
+html[data-genesis-theme] .overview-cards {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+}
+html[data-genesis-theme] .el-loading-mask {
+  background-color: transparent !important;
+}
+html[data-genesis-theme] .el-loading-spinner .path { stroke: var(--gw-accent); }
