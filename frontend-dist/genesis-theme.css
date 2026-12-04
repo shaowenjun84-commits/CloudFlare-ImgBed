@@ -13,16 +13,16 @@ html[data-genesis-theme="light"] {
 }
 html[data-genesis-theme="dark"] {
   color-scheme: dark;
-  --gw-base: #1d1d1d;
-  --gw-surface: #282828;
+  --gw-base: #383838;
+  --gw-surface: #3c3c3c;
   --gw-ink: #f0f0ee;
   --gw-muted: #bdbdb9;
   --gw-line: #5c5c59;
   --gw-accent: #ffc400;
   --gw-accent-rgb: 255,196,0;
   --gw-on-accent: #221c04;
-  --gw-hi: #383838;
-  --gw-lo: #171717;
+  --gw-hi: #484848;
+  --gw-lo: #282828;
 }
 html[data-genesis-theme] {
   --gw-raised: -3px -3px 8px var(--gw-hi), 4px 4px 10px var(--gw-lo);
